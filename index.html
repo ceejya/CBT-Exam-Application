@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    /* Basic styling to keep things clean and scannable */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .exam-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .exam-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+
+    .question-text {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .options-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+
+    .option-label {
+        padding: 12px 15px;
+        border: 1px solid #dcdcdc;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .option-label:hover {
+        background-color: #f0f7ff;
+        border-color: #007bff;
+    }
+
+    .navigation-btns {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 1rem;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        background-color: #007bff;
+        color: white;
+    }
+
+    button:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+    }
+</style>
+
+<body>
+    <div class="exam-container">
+        <!-- Top status bar for progress and timer -->
+        <div class="exam-header">
+            <div class="progress">Question <span id="current-index">1</span> of 10</div>
+            <div class="timer">Time Left: <span id="time-display">00:00</span></div>
+        </div>
+
+        <!-- Dynamic question injection area -->
+        <div id="quiz-box">
+            <div class="question-text" id="question-tar">
+                
+                <div class="question-text" id="question-target">
+                  
+                </div>
+
+               
+                <div class="options-container" id="options-target">
+
+                    <!-- <label class="option-label">
+                        <input type="radio" name="quiz-option" value="Earth">
+                        <span id="value"></span>
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="quiz-option" value="Mars">
+                        <span></span>
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="quiz-option" value="Jupiter">
+                        <span></span>
+                    </label>
+
+                    <label class="option-label">
+                        <input type="radio" name="quiz-option" value="Saturn">
+                        <span></span>
+                    </label> -->
+
+                </div>
+
+            </div>
+
+           
+        </div>
+
+        <!-- Action Controls -->
+        <div class="navigation-btns">
+            <button id="prev-btn"  onclick="previousButton()">Previous</button>
+            <button id="next-btn" onclick="nextButton()">Next</button>
+            <!-- Toggle visibility of this button on the last question -->
+            <button id="submit-btn" style="display: none; background-color: #28a745;">Submit Exam</button>
+        </div>
+    </div>
+
+  
+    
+
+    
+</body>
+
+</html>
+<script src="cbt.js">
+
+</script>
+<script>
+  let index = 0
+    let cbtDatabase = []
+    // cbtDatabase.push(cbtQuestions)
+    display()
+
+    function display() {
+         let answer = document.getElementById('question-target')
+        let optionsAnswer = document.getElementById('options-target')  
+      
+
+        let currentQuestions = cbtQuestions[index]
+        answer.innerHTML = currentQuestions.question
+
+       
+
+      let result = currentQuestions.options.map((name) => {
+        return`
+         <label class="option-label">
+                        <input type="radio" name="quiz-option" value="Jupiter">
+                        <span>${name}</span>
+                    </label>`
+       }).join(' ')
+       optionsAnswer.innerHTML = result
+
+     
+    }
+function nextButton() {
+
+    if (index < cbtQuestions.length - 1) {
+        index++
+        display()
+
+
+        
+    } else {
+        index = 0
+        display()
+        
+    }
+    
+}
+
+function previousButton() {
+
+    if (index > 0) {
+        index--
+        display()
+        return
+
+        
+    } 
+    
+}
+
+
+
+
+
+
+
+
+</script>
