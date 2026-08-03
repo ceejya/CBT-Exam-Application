@@ -4,211 +4,442 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<style>
-    /* Basic styling to keep things clean and scannable */
+    <title>CBT Exam Application</title>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        
+       /* Base Layout & Page Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    margin: 0;
+    padding: 20px;
+    color: #2c3e50;
+}
+
+.exam-container {
+    max-width: 650px;
+    margin: 30px auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.question-text {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #1a202c;
+    line-height: 1.5;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.option-label {
+    padding: 14px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1rem;
+}
+
+.option-label:hover {
+    background-color: #f0f7ff;
+    border-color: #007bff;
+}
+
+.navigation-btns {
+    display: flex;
+    justify-content: space-between;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    transition: background 0.2s ease-in-out;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+button:disabled {
+    background-color: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* ===================================================
+   REDESIGNED RESULTS & REVIEW SECTION
+   =================================================== */
+
+.score-summary {
+    text-align: center;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #f8fafc 0%, #edf2f7 100%);
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 30px;
+}
+
+.score-summary h2 {
+    margin: 0 0 10px 0;
+    color: #1e293b;
+    font-size: 1.8rem;
+}
+
+.score-summary p {
+    font-size: 1.2rem;
+    color: #475569;
+    margin: 0 0 15px 0;
+}
+
+.score-summary strong {
+    color: #2563eb;
+    font-size: 1.4rem;
+}
+
+.download-btn {
+    background-color: #0284c7;
+    color: #fff;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
+}
+
+.download-btn:hover {
+    background-color: #0369a1;
+}
+
+#results-container h3 {
+    color: #334155;
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.result-card {
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 16px;
+    border-left: 6px solid #cbd5e1;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.result-card h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.05rem;
+    color: #1e293b;
+}
+
+.result-card p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: #475569;
+}
+
+.result-card.correct {
+    border-left-color: #16a34a;
+    background-color: #f0fdf4;
+}
+
+.result-card.wrong {
+    border-left-color: #dc2626;
+    background-color: #fef2f2;
+}
+
+/* ===================================================
+   PDF PRINT STYLES (Triggers on window.print)
+   =================================================== */
+@media print {
     body {
-        font-family: Arial, sans-serif;
-        background-color: #f4f6f9;
-        margin: 0;
-        padding: 20px;
+        background-color: #ffffff !important;
+        padding: 0 !important;
     }
 
     .exam-container {
-        max-width: 600px;
-        margin: 40px auto;
-        background: #fff;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: none !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
 
-    .exam-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border-bottom: 2px solid #f0f0f0;
-        padding-bottom: 15px;
-        margin-bottom: 20px;
+    /* Hide non-printable elements */
+    button, 
+    .download-btn, 
+    .navigation-btns, 
+    #exam-header, 
+    #quiz-box {
+        display: none !important;
     }
 
-    .question-text {
-        font-size: 1.2rem;
-        font-weight: bold;
-        margin-bottom: 20px;
-        color: #333;
+    .score-summary {
+        border: 1px solid #cbd5e1 !important;
+        background: #f8fafc !important;
     }
 
-    .options-container {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-        margin-bottom: 30px;
+    .result-card {
+        page-break-inside: avoid; /* Prevents cards from cutting across PDF pages */
+        border: 1px solid #e2e8f0;
     }
-
-    .option-label {
-        padding: 12px 15px;
-        border: 1px solid #dcdcdc;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: background 0.2s;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .option-label:hover {
-        background-color: #f0f7ff;
-        border-color: #007bff;
-    }
-
-    .navigation-btns {
-        display: flex;
-        justify-content: space-between;
-    }
-
-    button {
-        padding: 10px 20px;
-        font-size: 1rem;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-        background-color: #007bff;
-        color: white;
-    }
-
-    button:disabled {
-        background-color: #cccccc;
-        cursor: not-allowed;
-    }
-</style>
+}
+    </style>
+</head>
 
 <body>
     <div class="exam-container">
         <!-- Top status bar for progress and timer -->
-        <div class="exam-header">
-            <div class="progress">Question <span id="current-index">1</span> of 10</div>
-            <div class="timer">Time Left: <span id="time-display">00:00</span></div>
+        <div class="exam-header" id="exam-header">
+            <div class="progress">Question <span id="current-index">1</span> of <span id="total-questions">10</span></div>
+            <div class="timer">Time Left: <span id="time-display">05:00</span></div>
         </div>
 
         <!-- Dynamic question injection area -->
         <div id="quiz-box">
-            <div class="question-text" id="question-tar">
-                
-                <div class="question-text" id="question-target">
-                  
-                </div>
-
-               
-                <div class="options-container" id="options-target">
-
-                    <!-- <label class="option-label">
-                        <input type="radio" name="quiz-option" value="Earth">
-                        <span id="value"></span>
-                    </label>
-
-                    <label class="option-label">
-                        <input type="radio" name="quiz-option" value="Mars">
-                        <span></span>
-                    </label>
-
-                    <label class="option-label">
-                        <input type="radio" name="quiz-option" value="Jupiter">
-                        <span></span>
-                    </label>
-
-                    <label class="option-label">
-                        <input type="radio" name="quiz-option" value="Saturn">
-                        <span></span>
-                    </label> -->
-
-                </div>
-
-            </div>
-
-           
+            <div class="question-text" id="question-target"></div>
+            <div class="options-container" id="options-target"></div>
         </div>
 
         <!-- Action Controls -->
-        <div class="navigation-btns">
-            <button id="prev-btn"  onclick="previousButton()">Previous</button>
+        <div class="navigation-btns" id="nav-controls">
+            <button id="prev-btn" onclick="previousButton()">Previous</button>
             <button id="next-btn" onclick="nextButton()">Next</button>
-            <!-- Toggle visibility of this button on the last question -->
-            <button id="submit-btn" style="display: none; background-color: #28a745;">Submit Exam</button>
+            <button id="submit-btn" style="display: none; background-color: #28a745;" onclick="submitExam()">Submit Exam</button>
         </div>
-    </div>
 
-  
-    
+        <!-- Results Breakdown Section -->
+        <div id="results-container" style="display: none;"></div>
+    </div>
 
     
 </body>
 
 </html>
-<script src="cbt.js">
 
-</script>
-<script>
-  let index = 0
-    let cbtDatabase = []
-    // cbtDatabase.push(cbtQuestions)
-    display()
+<script >
+        // Question Database
+        const cbtQuestions = [
+            {
+                id: 1,
+                question: "Which planet is known as the Red Planet?",
+                options: ["Earth", "Mars", "Jupiter", "Saturn"],
+                answer: "Mars"
+            },
+            {
+                id: 2,
+                question: "What is the capital city of France?",
+                options: ["London", "Berlin", "Paris", "Rome"],
+                answer: "Paris"
+            }, 
+            {
+                id: 3,
+                question: "Which gas do plants absorb from the atmosphere for photosynthesis?",
+                options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+                answer: "Carbon Dioxide"
+            },
+            {
+                id: 4,
+                question: "What is the largest mammal in the world?",
+                options: ["African Elephant", "Blue Whale", "Giraffe", "Colossal Squid"],
+                answer: "Blue Whale"
+            },
+            {
+                id: 5,
+                question: "In which year did the Titanic sink?",
+                options: ["1912", "1905", "1920", "1935"],
+                answer: "1912"
+            },
+            {
+                id: 6,
+                question: "Who wrote the play 'Romeo and Juliet'?",
+                options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+                answer: "William Shakespeare"
+            },
+            {
+                id: 7,
+                question: "What is the chemical symbol for water?",
+                options: ["CO2", "H2O", "NaCl", "O2"],
+                answer: "H2O"
+            },
+            {
+                id: 8,
+                question: "Which continent is home to the Amazon Rainforest?",
+                options: ["Africa", "Asia", "South America", "Australia"],
+                answer: "South America"
+            },
+            {
+                id: 9,
+                question: "What is the hardest natural substance on Earth?",
+                options: ["Gold", "Iron", "Diamond", "Quartz"],
+                answer: "Diamond"
+            },
+            {
+                id: 10,
+                question: "How many bones are there in an adult human body?",
+                options: ["150", "206", "305", "215"],
+                answer: "206"
+            }
+        ];
 
-    function display() {
-         let answer = document.getElementById('question-target')
-        let optionsAnswer = document.getElementById('options-target')  
-      
+        let index = 0;
+        let userAnswers = {}; 
+        let timerSeconds = 300; 
+        let timerInterval;
 
-        let currentQuestions = cbtQuestions[index]
-        answer.innerHTML = currentQuestions.question
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('total-questions').innerText = cbtQuestions.length;
+            display();
+            startTimer();
+        });
 
-       
+        function display() {
+            let answer = document.getElementById('question-target');
+            let optionsAnswer = document.getElementById('options-target');
+            let currentIndexElem = document.getElementById('current-index');
 
-      let result = currentQuestions.options.map((name) => {
-        return`
-         <label class="option-label">
-                        <input type="radio" name="quiz-option" value="Jupiter">
+            currentIndexElem.innerText = index + 1;
+            let currentQuestions = cbtQuestions[index];
+            answer.innerHTML = `Q${index + 1}. ${currentQuestions.question}`;
+
+            
+            let previousSelection = userAnswers[index];
+
+            let result = currentQuestions.options.map((name) => {
+                const isChecked = previousSelection === name ? 'checked' : '';
+                return `
+                    <label class="option-label">
+                        <input type="radio" 
+                               name="quiz-option" 
+                               value="${name}" 
+                               class="input-radio" 
+                               ${isChecked} 
+                               onchange="saveAnswer('${name}')">
                         <span>${name}</span>
-                    </label>`
-       }).join(' ')
-       optionsAnswer.innerHTML = result
+                    </label>`;
+            }).join(' ');
 
-     
-    }
-function nextButton() {
+            optionsAnswer.innerHTML = result;
 
-    if (index < cbtQuestions.length - 1) {
-        index++
-        display()
+            
+            document.getElementById('prev-btn').disabled = (index === 0);
 
+            if (index === cbtQuestions.length - 1) {
+                document.getElementById('next-btn').style.display = 'none';
+                document.getElementById('submit-btn').style.display = 'inline-block';
+            } else {
+                document.getElementById('next-btn').style.display = 'inline-block';
+                document.getElementById('submit-btn').style.display = 'none';
+            }
+        }
+
+   
+        function saveAnswer(selectedOption) {
+            userAnswers[index] = selectedOption;
+        }
+
+      
+        function nextButton() {
+            if (index < cbtQuestions.length - 1) {
+                index++;
+                display();
+            }
+        }
+
+        function previousButton() {
+            if (index > 0) {
+                index--;
+                display();
+            }
+        }
 
         
-    } else {
-        index = 0
-        display()
-        
-    }
-    
-}
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                let minutes = Math.floor(timerSeconds / 60);
+                let seconds = timerSeconds % 60;
 
-function previousButton() {
+                minutes = minutes < 10 ? '0' + minutes : minutes;
+                seconds = seconds < 10 ? '0' + seconds : seconds;
 
-    if (index > 0) {
-        index--
-        display()
-        return
+                document.getElementById('time-display').innerText = `${minutes}:${seconds}`;
 
-        
-    } 
-    
-}
+                if (timerSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up! Submitting your exam automatically.");
+                    submitExam();
+                }
+                timerSeconds--;
+            }, 1000);
+        }
 
+      
+        function submitExam() {
+            clearInterval(timerInterval);
 
+            // Hide active quiz UI
+            document.getElementById('quiz-box').style.display = 'none';
+            document.getElementById('nav-controls').style.display = 'none';
+            document.getElementById('exam-header').style.display = 'none';
 
+            let score = 0;
+            let reviewHTML = '';
 
+            cbtQuestions.forEach((q, i) => {
+                const userChoice = userAnswers[i] || "No Answer Selected";
+                const isCorrect = userChoice === q.answer;
 
+                if (isCorrect) score++;
 
+                reviewHTML += `
+                    <div class="result-card ${isCorrect ? 'correct' : 'wrong'}">
+                        <h4>Q${i + 1}: ${q.question}</h4>
+                        <p><strong>Your Choice:</strong> ${userChoice}</p>
+                        <p><strong>Correct Answer:</strong> ${q.answer}</p>
+                    </div>
+                `;
+            });
 
-
-</script>
+            const resultsContainer = document.getElementById('results-container');
+            resultsContainer.innerHTML = `
+                <div class="score-summary">
+                    <h2>Exam Completed!</h2>
+                    <p>Score: <strong>${score} / ${cbtQuestions.length}</strong> (${Math.round((score / cbtQuestions.length) * 100)}%)</p>
+                    <button onclick="window.print()" style="background-color: #0284c7; margin-top: 10px;">
+            📄 Download / Save Result as PDF
+        </button>
+                </div>
+                <h3>Answers Review:</h3>
+                ${reviewHTML}
+            `;
+            resultsContainer.style.display = 'block';
+        }
+    </script>
